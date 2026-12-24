@@ -1917,125 +1917,10 @@
     text-align: center;
     transform: translateX(-7px);
   }
-  .ww-note {
-    font-family: var(--font-ko);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.85;
-    color: #5b5232;
-    word-break: keep-all;
-    margin-bottom: 36px;
-  }
   .ww-panel {
     display: flex;
     flex-direction: column;
     gap: 12px;
-  }
-  .ww-tier2-btn {
-    width: 100%;
-    padding: 15px 18px;
-    border: none;
-    border-radius: 10px;
-    background: #e2ddd3;
-    color: #5b5232;
-    font-family: var(--font-ko);
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: background 0.18s ease;
-  }
-  .ww-tier2-btn.open-btn {
-    background: #c8bfad;
-  }
-  .ww-arrow {
-    font-size: 10px;
-    color: #5b5232;
-    opacity: 0.78;
-    transition: transform 0.2s ease;
-  }
-  .open-btn .ww-arrow {
-    transform: rotate(180deg);
-  }
-  .ww-list {
-    display: none;
-    flex-direction: column;
-    gap: 14px;
-    margin: 14px 0 6px;
-    text-align: left;
-  }
-  .ww-list.open {
-    display: flex;
-  }
-  .ww-item {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .ww-label {
-    font-family: var(--font-ko);
-    font-size: 14px;
-    color: #5b5232;
-    padding-left: 2px;
-    letter-spacing: 0.01em;
-  }
-  .ww-role {
-    font-size: 12.5px;
-    color: #7e7556;
-    margin-right: 6px;
-  }
-  .ww-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 11px 14px;
-    border: 1px solid #b8b09e;
-    border-radius: 10px;
-    background: transparent;
-  }
-  .ww-acct {
-    font-family: var(--font-ko);
-    font-size: 14px;
-    color: #5b5232;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-    user-select: text;
-    -webkit-user-select: text;
-  }
-  .ww-copy-btn {
-    flex: none;
-    width: 30px;
-    height: 30px;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: #5b5232;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-  }
-  .ww-copy-btn svg {
-    width: 17px;
-    height: 17px;
-    stroke: #5b5232;
-    fill: none;
-    stroke-width: 1.5;
-  }
-  .ww-copy-btn.copied svg {
-    stroke: #5b5232;
-    stroke-width: 2;
-  }
-  .ww-cupids {
-    width: 142px;
-    height: auto;
-    margin: 44px auto 26px;
-    display: block;
   }
   .ww-goback {
     position: fixed;
@@ -2758,16 +2643,6 @@
       mainBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
-  document.querySelectorAll('[data-ww-target]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const target = document.getElementById(btn.dataset.wwTarget);
-      if (!target) return;
-      const open = target.classList.toggle('open');
-      btn.classList.toggle('open-btn', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  });
   const copyToastEl = document.getElementById('copy-toast');
   let copyToastTimer = null;
   function showCopyToast(msg) {
@@ -2779,29 +2654,6 @@
   }
   const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
-  document.querySelectorAll('.ww-copy-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const txt = btn.dataset.copy || '';
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { ta.setSelectionRange(0, txt.length); } catch (e) {}
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      showCopyToast(ok ? '계좌번호가 복사되었습니다' : '계좌번호를 길게 눌러 복사해 주세요');
-      if (!ok || btn.dataset.busy) return;
-      btn.dataset.busy = '1';
-      const origHtml = btn.innerHTML;
-      btn.innerHTML = checkSvg;
-      btn.classList.add('copied');
-      setTimeout(() => { btn.innerHTML = origHtml; btn.classList.remove('copied'); delete btn.dataset.busy; }, 1500);
-    });
-  });
   // Share buttons (Kakao & Link)
   const shareUrl = window.location.href;
   function copyTextFallback(txt) {
@@ -2877,7 +2729,7 @@
     if (!pg) return;
     pg.style.cursor = 'pointer';
     pg.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, img, input, .gallery-card, .ww-tier2-btn, .ww-box, .ww-acct, .ww-copy-btn, .ww-item, .ww-label, .ww-note, .ww-panel')) return;
+      if (e.target.closest('button, a, img, input, .gallery-card, .ww-panel')) return;
       const backBtn = pg.querySelector('.ww-goback');
       if (backBtn) backBtn.click();
     });
