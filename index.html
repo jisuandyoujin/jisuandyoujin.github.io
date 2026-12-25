@@ -2764,14 +2764,56 @@
     if (singleNext) singleNext.addEventListener('click', (e) => { e.stopPropagation(); showLbAt(lbIdx + 1); });
     if (singleLb) {
       let touchStartX = null;
+      let touchStartY = null;
+      let touchMulti = false;
+      let lastPinchEnd = 0;
+      const isZoomed = () => (window.visualViewport && window.visualViewport.scale > 1.05);
       singleLb.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+        if (!e.touches || e.touches.length !== 1 || isZoomed() || (Date.now() - lastPinchEnd) < 350) {
+          touchStartX = null;
+          touchStartY = null;
+          if (e.touches && e.touches.length > 1) touchMulti = true;
+          return;
+        }
+        touchMulti = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      singleLb.addEventListener('touchmove', (e) => {
+        if ((e.touches && e.touches.length > 1) || isZoomed()) {
+          touchMulti = true;
+          touchStartX = null;
+          touchStartY = null;
+        }
       }, { passive: true });
       singleLb.addEventListener('touchend', (e) => {
-        if (touchStartX === null || lbList.length <= 1) return;
-        const dx = (e.changedTouches && e.changedTouches[0]) ? (e.changedTouches[0].clientX - touchStartX) : 0;
+        if (touchMulti) {
+          if (!e.touches || e.touches.length === 0) {
+            touchMulti = false;
+            lastPinchEnd = Date.now();
+          }
+          touchStartX = null;
+          touchStartY = null;
+          return;
+        }
+        if (touchStartX === null || lbList.length <= 1 || isZoomed() || (Date.now() - lastPinchEnd) < 350) {
+          touchStartX = null;
+          touchStartY = null;
+          return;
+        }
+        const t = e.changedTouches && e.changedTouches[0];
+        const dx = t ? (t.clientX - touchStartX) : 0;
+        const dy = t ? (t.clientY - touchStartY) : 0;
         touchStartX = null;
-        if (Math.abs(dx) > 42) showLbAt(lbIdx + (dx < 0 ? 1 : -1));
+        touchStartY = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          showLbAt(lbIdx + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+      singleLb.addEventListener('touchcancel', () => {
+        touchStartX = null;
+        touchStartY = null;
+        touchMulti = false;
       }, { passive: true });
       document.addEventListener('keydown', (e) => {
         if (!singleLb.classList.contains('open') || lbList.length <= 1) return;
@@ -2947,7 +2989,7 @@
               link: { mobileWebUrl: pageUrl, webUrl: pageUrl }
             },
             buttons: [
-              { title: '청첩장 보기', link: { mobileWebUrl: pageUrl, webUrl: pageUrl } }
+              { title: '알림장 보기', link: { mobileWebUrl: pageUrl, webUrl: pageUrl } }
             ]
           });
           return;
