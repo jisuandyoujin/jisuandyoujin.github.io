@@ -917,51 +917,6 @@
     cursor: pointer;
   }
   /* C-1: 3 satin-white fanned preview photos peeking behind Photos card */
-  .p3-fan-photo {
-    position: absolute;
-    background: #ececec url("assets/strip_paper_tex.webp") center / cover no-repeat;
-    padding: 9px 9px 22px 9px;
-    box-shadow: 12px 16px 28px rgba(42, 34, 22, 0.24), 4px 6px 10px rgba(42, 34, 22, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
-    z-index: 1;
-    cursor: pointer;
-    box-sizing: border-box;
-    transform-origin: center center;
-  }
-  .p3-fan-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 32%;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.10);
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-    -webkit-touch-callout: none;
-  }
-  .p3-fan-1 {
-    left: 416px;
-    top: 266px;
-    width: 158px;
-    height: 204px;
-    transform: rotate(-11deg);
-  }
-  .p3-fan-2 {
-    left: 694px;
-    top: 214px;
-    width: 156px;
-    height: 202px;
-    transform: rotate(17deg);
-  }
-  .p3-fan-3 {
-    left: 562px;
-    top: 280px;
-    width: 162px;
-    height: 206px;
-    transform: rotate(4deg);
-    z-index: 1;
-  }
   .p3-details-bg {
     position: absolute;
     inset: 0;
@@ -1284,7 +1239,7 @@
   .p2-ps-item {
     flex: 0 0 auto;
     height: 256px;
-    border-radius: 3px;
+    border-radius: 0;
     overflow: hidden;
     background: #f2efe8;
     box-shadow: 0 8px 20px rgba(42, 34, 22, 0.16), 0 2px 6px rgba(42, 34, 22, 0.10);
@@ -2284,20 +2239,7 @@
               <img class="p3-ls-border" src="assets/p3_lovestory_border.png" alt="" decoding="sync">
               <img class="p3-ls-photo" src="assets/lovestory_thumb.webp" alt="Jisu &amp; Youjin" decoding="sync">
               <span class="p2-click-hint ls-hint">CLICK HERE</span>
-            </div>
-
-            <!-- C-1: 3 satin-white preview photos peeking behind Photos card (first 3 in Photos order, left→center→right) -->
-            <div class="abs p3-fan-photo p3-fan-1" data-nav="page-3" role="button" tabindex="0" aria-label="사진 더 보기">
-              <img src="assets/photo_01.webp" alt="" decoding="sync">
-            </div>
-            <div class="abs p3-fan-photo p3-fan-2" data-nav="page-3" role="button" tabindex="0" aria-label="사진 더 보기">
-              <img src="assets/photo_04.webp" alt="" decoding="sync">
-            </div>
-            <div class="abs p3-fan-photo p3-fan-3" data-nav="page-3" role="button" tabindex="0" aria-label="사진 더 보기">
-              <img src="assets/photo_02.webp" alt="" decoding="sync">
-            </div>
-
-            <div class="abs p3-details-card" data-nav="page-3" role="button" tabindex="0">
+            </div><div class="abs p3-details-card" data-nav="page-3" role="button" tabindex="0">
               <img class="p3-details-bg" src="assets/p3_details_bg2.webp" alt="" decoding="sync">
               <div class="p3-details-text">
                 <span class="p2-click-hint photos-hint"><span class="blink-only">CLICK HERE</span> FOR</span>
@@ -2352,24 +2294,29 @@
               <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 5 크게 보기"><img src="assets/photo_06.webp" alt="결혼 사진 5" decoding="async"></div>
               <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 6 크게 보기"><img src="assets/photo_07.webp" alt="결혼 사진 6" decoding="async"></div>
               <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 7 크게 보기"><img src="assets/photo_05.webp" alt="결혼 사진 7" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 8 크게 보기"><img src="assets/photo_08.webp" alt="결혼 사진 8" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 9 크게 보기"><img src="assets/photo_09.webp" alt="결혼 사진 9" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 10 크게 보기"><img src="assets/photo_10.webp" alt="결혼 사진 10" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 11 크게 보기"><img src="assets/photo_11.webp" alt="결혼 사진 11" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 12 크게 보기"><img src="assets/photo_14.webp" alt="결혼 사진 12" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 13 크게 보기"><img src="assets/photo_12.webp" alt="결혼 사진 13" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 14 크게 보기"><img src="assets/photo_13.webp" alt="결혼 사진 14" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 15 크게 보기"><img src="assets/photo_15.webp" alt="결혼 사진 15" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 16 크게 보기"><img src="assets/photo_16.webp" alt="결혼 사진 16" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 17 크게 보기"><img src="assets/photo_17.webp" alt="결혼 사진 17" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 18 크게 보기"><img src="assets/photo_18.webp" alt="결혼 사진 18" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 19 크게 보기"><img src="assets/photo_19.webp" alt="결혼 사진 19" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 20 크게 보기"><img src="assets/photo_20.webp" alt="결혼 사진 20" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 21 크게 보기"><img src="assets/photo_21.webp" alt="결혼 사진 21" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 22 크게 보기"><img src="assets/photo_22.webp" alt="결혼 사진 22" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 23 크게 보기"><img src="assets/photo_23.webp" alt="결혼 사진 23" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 24 크게 보기"><img src="assets/photo_24.webp" alt="결혼 사진 24" decoding="async"></div>
-              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 25 크게 보기"><img src="assets/photo_25.webp" alt="결혼 사진 25" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 8 크게 보기"><img src="assets/env_photo_full.webp" alt="결혼 사진 8" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 9 크게 보기"><img src="assets/photo_08.webp" alt="결혼 사진 9" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 10 크게 보기"><img src="assets/photo_09.webp" alt="결혼 사진 10" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 11 크게 보기"><img src="assets/photo_10.webp" alt="결혼 사진 11" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 12 크게 보기"><img src="assets/photo_11.webp" alt="결혼 사진 12" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 13 크게 보기"><img src="assets/photo_14.webp" alt="결혼 사진 13" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 14 크게 보기"><img src="assets/photo_12.webp" alt="결혼 사진 14" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 15 크게 보기"><img src="assets/photo_13.webp" alt="결혼 사진 15" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 16 크게 보기"><img src="assets/photo_15.webp" alt="결혼 사진 16" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 17 크게 보기"><img src="assets/photo_16.webp" alt="결혼 사진 17" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 18 크게 보기"><img src="assets/photo_17.webp" alt="결혼 사진 18" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 19 크게 보기"><img src="assets/photo_18.webp" alt="결혼 사진 19" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 20 크게 보기"><img src="assets/lovestory_full.webp" alt="결혼 사진 20" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 21 크게 보기"><img src="assets/photo_19.webp" alt="결혼 사진 21" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 22 크게 보기"><img src="assets/photo_20.webp" alt="결혼 사진 22" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 23 크게 보기"><img src="assets/photo_21.webp" alt="결혼 사진 23" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 24 크게 보기"><img src="assets/photo_22.webp" alt="결혼 사진 24" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 25 크게 보기"><img src="assets/photo_23.webp" alt="결혼 사진 25" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 26 크게 보기"><img src="assets/photo_24.webp" alt="결혼 사진 26" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 27 크게 보기"><img src="assets/photo_25.webp" alt="결혼 사진 27" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 28 크게 보기"><img src="assets/gwangan_1.jpg" alt="결혼 사진 28" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 29 크게 보기"><img src="assets/gwangan_2.jpg" alt="결혼 사진 29" decoding="async"></div>
+              <div class="p2-ps-item" role="button" tabindex="0" aria-label="사진 30 크게 보기"><img src="assets/gwangan_3.jpg" alt="결혼 사진 30" decoding="async"></div>
             </div>
           </div>
 
