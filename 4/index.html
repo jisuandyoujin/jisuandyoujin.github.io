@@ -82,10 +82,12 @@
     color: var(--ink);
     font-family: "LFMain", -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
+    overscroll-behavior-x: none;
   }
 
   body {
     padding-bottom: env(safe-area-inset-bottom);
+    overscroll-behavior-x: none;
   }
 
   .page {
@@ -2847,6 +2849,28 @@
     }
     next();
   }, 1600);
+})();
+
+/* Prevent accidental horizontal edge-swipe back & zoomed tap on #p2-float-back-btn on Page 2 */
+(function () {
+  const isZoomed = () => (window.visualViewport && window.visualViewport.scale > 1.05);
+  document.addEventListener('touchstart', (e) => {
+    if (!document.body.classList.contains('on-page-2')) return;
+    if (!e.touches || e.touches.length !== 1) return;
+    const x = e.touches[0].clientX;
+    if (x > 0 && x < 28 && !e.target.closest('button, a, [role="button"]')) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+  const p2Back = document.getElementById('p2-float-back-btn');
+  if (p2Back) {
+    p2Back.addEventListener('click', (e) => {
+      if (isZoomed()) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
 })();
 </script>
 </body>
