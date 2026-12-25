@@ -385,14 +385,14 @@
   .p2-canvas {
     position: relative;
     width: 900px;
-    height: 4428px;
+    height: 4428.2px;
     transform-origin: top left;
     background: var(--bg);
   }
 
   .p2-lower-shift {
     position: relative;
-    top: 390px;
+    top: 390.2px;
     width: 900px;
     height: 4038px;
   }
@@ -1211,7 +1211,7 @@
   /* --- Horizontal swipe photo preview strip (no label, no button, no dots) --- */
   .p2-photo-strip-wrap {
     left: 0;
-    top: 2294px;
+    top: 2292.5px;
     width: 900px;
     height: 290px;
     z-index: 8;
@@ -2384,7 +2384,7 @@
     const availW = Math.min(window.innerWidth, 900);
     const scale = availW / 900;
     p2Canvas.style.transform = `scale(${scale})`;
-    p2Outer.style.height = `${4428 * scale}px`;
+    p2Outer.style.height = `${4428.2 * scale}px`;
     p2Outer.style.width = `${Math.ceil(900 * scale)}px`;
   }
 
